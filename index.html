@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Smart To-Do</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE (visible by default) -->
+    <div id="loginPage" class="login-page active-page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-logo">
+                    <h2>📌 TaskFlow</h2>
+                    <p>Goal Achievement Tracker</p>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="signup">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-form active-form">
+                    <input type="email" id="loginEmail" placeholder="Email" class="auth-input">
+                    <input type="password" id="loginPassword" placeholder="Password" class="auth-input">
+                    <button id="loginBtn" class="auth-btn">Login</button>
+                    <p class="auth-error" id="loginError"></p>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signupForm" class="auth-form">
+                    <input type="text" id="signupName" placeholder="Full Name" class="auth-input">
+                    <input type="email" id="signupEmail" placeholder="Email" class="auth-input">
+                    <input type="password" id="signupPassword" placeholder="Password" class="auth-input">
+                    <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" class="auth-input">
+                    <button id="signupBtn" class="auth-btn">Sign Up</button>
+                    <p class="auth-error" id="signupError"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP (hidden until login) -->
+    <div id="appContainer" style="display: none;">
+        <div class="dashboard">
+            <div class="container">
+
+                <!-- SIDEBAR -->
+                <aside class="sidebar">
+                    <div class="logo">
+                        <h2>TaskFlow</h2>
+                        <p>Plan. Focus. Achieve</p>
+                    </div>
+
+                    <ul class="nav-menu">
+                        <li class="active">📊 Dashboard</li>
+                        <li>📝 Tasks</li>
+                        <li>📅 Calendar</li>
+                        <li>📈 Statistics</li>
+                        <li>⚙️ Settings</li>
+                        <li>ℹ️ About</li>
+                    </ul>
+
+                    <div class="side-progress">
+                        <p>🔥 Keep Going!</p>
+                        <span class="percent" id="sidebarPercent">0%</span>
+                        <div class="progress-bar-bg">
+                            <div class="progress-fill" id="sidebarFill" style="width:0%"></div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- MAIN CONTENT -->
+                <div class="main">
+
+                    <!-- PAGE 1: DASHBOARD -->
+                    <div id="pageDashboard" class="page-content active-page">
+                        <div class="topbar">
+                            <div class="welcomeMsg">
+                                <h2>WELCOME</h2>
+                                <p id="currentDate"></p>
+                            </div>
+                            <div class="profile">
+                                <span>🔔</span>
+                                <div class="user">U</div>
+                            </div>
+                        </div>
+
+                        <div class="cardbox">
+                            <div class="card">
+                                <p>Total Tasks:</p>
+                                <h3 id="totalTasks">0</h3><small>📋 All tasks</small>
+                            </div>
+                            <div class="card">
+                                <p>Completed:</p>
+                                <h3 id="completedTasks">0</h3><small>✅ Done</small>
+                            </div>
+                            <div class="card">
+                                <p>Pending:</p>
+                                <h3 id="pendingTasks">0</h3><small>⏳ In progress</small>
+                            </div>
+                            <div class="card">
+                                <p>Important:</p>
+                                <h3 id="importantTasks">0</h3><small>⭐ Priority</small>
+                            </div>
+                        </div>
+
+                        <div class="date-picker-container">
+                            <label>📅 Select Date:</label>
+                            <input type="date" id="dashboardDatePicker" class="date-picker">
+                            <span class="date-note" id="dashboardDateNote">Today's Tasks</span>
+                        </div>
+
+                        <div class="filter-tabs">
+                            <button class="filter-button active" data-filter="all">📋 All</button>
+                            <button class="filter-button" data-filter="pending">⏳ Pending</button>
+                            <button class="filter-button" data-filter="completed">✅ Completed</button>
+                        </div>
+
+                        <div class="add-task-area">
+                            <input type="text" id="taskInput" placeholder="Write a new task...">
+                            <input type="time" id="taskTime" value="05:00">
+                            <button id="addTaskBtn">+Add Task</button>
+                        </div>
+
+                        <div class="task-list" id="taskListContainer"></div>
+
+                        <div class="motivebox">
+                            <p id="motiveMsg">✨ Start small, every task counts! You've got this.</p>
+                        </div>
+
+                        <div class="two-column-row">
+                            <div class="upcoming-col">
+                                <div class="upcoming-box">
+                                    <div class="upcoming-header"><span>⏰ Upcoming Tasks</span><small>Next 2 pending
+                                            tasks</small></div>
+                                    <div id="upcomingList" class="upcoming-list">
+                                        <div class="no-upcoming">✨ No pending tasks</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="calendar-col">
+                                <div class="calendar-box">
+                                    <div id="simpleCalendar" class="simple-calendar">
+                                        <div class="calendar-month" id="calendarMonthYear"></div>
+                                        <div class="calendar-weekdays">
+                                            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                                        </div>
+                                        <div id="calendarDates" class="calendar-dates"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 2: TASKS -->
+                    <div id="pageTasks" class="page-content">
+                        <div class="special-header">
+                            <h2>⭐ Special Tasks</h2>
+                            <p>Organize your important goals</p>
+                        </div>
+                        <div class="search-bar"><input type="text" id="searchTasksInput"
+                                placeholder="Search tasks..."><button id="searchBtn">🔍</button></div>
+                        <div class="date-picker-container"><label>📅 Select Date:</label><input type="date"
+                                id="specialDatePicker" class="date-picker"><span class="date-note"
+                                id="specialDateNote">Today's Tasks</span></div>
+                        <div class="categories-grid" id="categoriesGrid"></div>
+                        <div class="add-category-container"><button id="addNewCategoryBtn" class="add-category-btn">➕
+                                Add New Special Category</button></div>
+                        <div id="categoryTasksPanel" class="category-tasks-panel" style="display:none">
+                            <div class="panel-header"><button id="backToCategoriesBtn" class="back-btn">← Back</button>
+                                <h3 id="selectedCategoryTitle">Gym Tasks</h3>
+                            </div>
+                            <div id="categoryTasksList" class="task-list"></div>
+                            <div class="add-task-special"><input type="text" id="specialTaskInput"
+                                    placeholder="Add new task..."><input type="time" id="specialTaskTime"
+                                    value="09:00"><button id="addSpecialTaskBtn">+ Add</button></div>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 3: CALENDAR (Goal Tracker) -->
+                    <div id="pageCalendar" class="page-content">
+                        <div class="calendar-page-header">
+                            <h2>📅 Goal Calendar</h2>
+                            <p>Track your important dates and achievements</p>
+                        </div>
+                        <div class="full-calendar-container">
+                            <div class="calendar-nav">
+                                <button id="calendarPrevBtn" class="cal-nav-btn">◀</button>
+                                <h3 id="calendarDisplayMonth">May 2026</h3>
+                                <button id="calendarNextBtn" class="cal-nav-btn">▶</button>
+                            </div>
+                            <div class="calendar-weekdays">
+                                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                            </div>
+                            <div id="calendarDaysGrid" class="calendar-days-grid"></div>
+                        </div>
+                        <div id="eventPanel" class="event-panel" style="display: none;">
+                            <div class="event-panel-header">
+                                <h3 id="selectedEventDate">Events for May 15, 2026</h3>
+                                <button id="closeEventPanel" class="close-panel-btn">✕</button>
+                            </div>
+                            <div class="add-event-section">
+                                <input type="text" id="calendarEventInput" placeholder="Add a goal/event...">
+                                <button id="addCalendarEventBtn" class="add-event-btn">+ Add</button>
+                            </div>
+                            <div id="calendarEventsList" class="calendar-events-list">
+                                <div class="no-events-msg">✨ No events for this date. Add your goal!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 4: STATISTICS -->
+                    <div id="pageStatistics" class="page-content">
+                        <div class="stats-header">
+                            <h2>📊 Last 7 Days Performance</h2>
+                            <p>Monitor your progress - Select any date to see last 7 days</p>
+                        </div>
+
+                        <!-- Date Picker for Statistics -->
+                        <div class="date-picker-container">
+                            <label>📅 Select End Date:</label>
+                            <input type="date" id="statsDatePicker" class="date-picker">
+                            <span class="date-note">Last 7 days from selected date</span>
+                        </div>
+
+                        <!-- Top Stats Cards (7 days based) -->
+                        <div class="stats-cards">
+                            <div class="stat-card">
+                                <div class="stat-icon">✅</div>
+                                <div class="stat-number" id="statTotalCompleted">0</div>
+                                <div class="stat-label">Tasks Completed (7 days)</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📈</div>
+                                <div class="stat-number" id="statCompletionRate">0%</div>
+                                <div class="stat-label">Completion Rate</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🔥</div>
+                                <div class="stat-number" id="statCurrentStreak">0</div>
+                                <div class="stat-label">Current Streak</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🏆</div>
+                                <div class="stat-number" id="statLongestStreak">0</div>
+                                <div class="stat-label">Longest Streak</div>
+                            </div>
+                        </div>
+
+                        <!-- Last 7 Days Chart -->
+                        <div class="stats-section">
+                            <h3>📅 Daily Progress (Last 7 Days)</h3>
+                            <div class="chart-container">
+                                <div class="chart-bars" id="weeklyChart"></div>
+                            </div>
+                        </div>
+
+                        <!-- Category Performance (7 days) -->
+                        <div class="stats-section">
+                            <h3>⭐ Category Performance (Last 7 Days)</h3>
+                            <div class="category-stats" id="categoryStatsList">
+                                <p>Loading...</p>
+                            </div>
+                        </div>
+
+                        <!-- Motivational Message -->
+                        <div class="motivation-box" id="statMotivation">
+                            <p>💪 Keep going! You're doing great!</p>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 5: SETTINGS -->
+                    <div id="pageSettings" class="page-content">
+                        <h2>⚙️ Settings</h2>
+                        <h3 style="margin: 20px 0 10px;">🎨 Appearance</h3>
+                        <div class="setting-item">
+                            <div class="setting-info"><span>🌙 Dark Mode</span>
+                                <p>Switch between light and dark theme</p>
+                            </div><label class="toggle-switch"><input type="checkbox" id="darkModeToggle"><span
+                                    class="toggle-slider"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><span>🎨 Accent Color</span>
+                                <p>Choose your theme color</p>
+                            </div>
+                            <div class="color-options"><button class="color-option blue active" data-color="blue">🔵
+                                    Blue</button><button class="color-option green" data-color="green">🟢
+                                    Green</button><button class="color-option purple" data-color="purple">🟣
+                                    Purple</button></div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><span>📏 Font Size</span>
+                                <p>Adjust text size</p>
+                            </div>
+                            <div class="font-size-options"><button class="font-option small"
+                                    data-size="small">Small</button><button class="font-option medium active"
+                                    data-size="medium">Medium</button><button class="font-option large"
+                                    data-size="large">Large</button></div>
+                        </div>
+                        <hr>
+                        <h3 style="margin: 20px 0 10px;">🔔 Notifications</h3>
+                        <div class="setting-item">
+                            <div class="setting-info"><span>🔔 Enable Notifications</span>
+                                <p>Get reminders for task deadlines</p>
+                            </div><label class="toggle-switch"><input type="checkbox" id="notificationToggle"
+                                    checked><span class="toggle-slider"></span></label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><span>⏰ Reminder Time</span>
+                                <p>When to remind you</p>
+                            </div><select id="reminderTimeSelect" class="reminder-select">
+                                <option value="ontime">On time</option>
+                                <option value="5min">5 minutes before</option>
+                                <option value="10min">10 minutes before</option>
+                                <option value="30min">30 minutes before</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><span>🔊 Sound</span>
+                                <p>Play sound for notifications</p>
+                            </div><label class="toggle-switch"><input type="checkbox" id="soundToggle" checked><span
+                                    class="toggle-slider"></span></label>
+                        </div>
+                        <hr>
+                        <h3 style="margin: 20px 0 10px;">📁 Data Management</h3>
+                        <div class="setting-item">
+                            <div class="setting-info"><span>📥 Export Tasks</span>
+                                <p>Download all your tasks as JSON file (backup)</p>
+                            </div><button id="exportTasksBtn" class="setting-btn">Export</button>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><span>📤 Import Tasks</span>
+                                <p>Restore tasks from a backup file</p>
+                            </div><input type="file" id="importFileInput" accept=".json" style="display: none;"><button
+                                id="importTasksBtn" class="setting-btn">Import</button>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><span>⚠️ Clear All Data</span>
+                                <p>Delete everything. This action cannot be undone!</p>
+                            </div><button id="clearAllDataBtn" class="setting-btn danger-btn">Clear All</button>
+                        </div>
+                        <hr>
+                        <h3 style="margin: 20px 0 10px;">ℹ️ About</h3>
+                        <div class="setting-item">
+                            <div class="setting-info"><span>📌 Version</span>
+                                <p>TaskFlow v2.0 | Goal Achievement Tracker</p>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><span>📧 Contact</span>
+                                <p>taskflow@example.com</p>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info"><span>⭐ Rate App</span>
+                                <p>Star us on GitHub</p>
+                            </div><a href="https://github.com" target="_blank" class="setting-link">GitHub ⭐</a>
+                        </div>
+                        <div class="about-app">
+                            <p>🎯 Start small. Dream big. Achieve more.</p>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 6: ABOUT -->
+                    <div id="pageAbout" class="page-content">
+                        <div class="about-hero">
+                            <div class="about-icon">🎯</div>
+                            <h2>Your Goal Achievement Partner</h2>
+                            <p>Every task you complete brings you one step closer to your dreams.</p>
+                        </div>
+                        <div class="about-stats">
+                            <div class="stat-card">
+                                <div class="stat-number" id="aboutTotalTasks">0</div>
+                                <div class="stat-label">Tasks Completed</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="aboutStreak">0</div>
+                                <div class="stat-label">Day Streak 🔥</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="aboutSuccessRate">0%</div>
+                                <div class="stat-label">Success Rate</div>
+                            </div>
+                        </div>
+                        <div class="about-section">
+                            <h3>📌 Our Mission</h3>
+                            <p>TaskFlow is designed for goal achievers like you. We believe that success is built one
+                                task at a time. Stay organized, stay motivated, and watch your dreams become reality.
+                            </p>
+                        </div>
+                        <div class="about-section">
+                            <h3>🚀 How to Achieve Your Goals</h3>
+                            <ul class="tips-list">
+                                <li>📝 <strong>Break it down</strong> — Split big goals into small daily tasks</li>
+                                <li>📅 <strong>Set deadlines</strong> — Use date picker to plan ahead</li>
+                                <li>⭐ <strong>Prioritize</strong> — Mark important tasks with star</li>
+                                <li>🏆 <strong>Track progress</strong> — Check your completion rate</li>
+                                <li>🔔 <strong>Stay reminded</strong> — Enable notifications for deadlines</li>
+                            </ul>
+                        </div>
+                        <div class="quote-box">
+                            <p id="dailyQuote">"The secret of getting ahead is getting started."</p><span>- Mark
+                                Twain</span>
+                        </div>
+                        <div class="about-section">
+                            <h3>✨ Features for Goal Achievers</h3>
+                            <div class="features-grid">
+                                <div class="feature-item">✅ Date-based tasks</div>
+                                <div class="feature-item">⭐ Priority tasks</div>
+                                <div class="feature-item">📅 Goal Calendar</div>
+                                <div class="feature-item">🔔 Smart Reminders</div>
+                                <div class="feature-item">🌙 Dark Mode</div>
+                                <div class="feature-item">📊 Progress Tracking</div>
+                            </div>
+                        </div>
+                        <div class="about-footer">
+                            <p>TaskFlow v2.0 | Built for Goal Achievers</p>
+                            <p>🎯 Start small. Dream big. Achieve more.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
